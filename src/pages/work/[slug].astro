@@ -1,0 +1,349 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const cases = (await getCollection('caseStudies')).sort((a, b) => a.data.order - b.data.order);
+  return cases.map((entry, i) => ({
+    params: { slug: entry.id },
+    props: { entry, next: cases[(i + 1) % cases.length] },
+  }));
+}
+
+const { entry, next } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const resultTone = ['pop', 'soft', 'plain', 'plain'];
+---
+
+<Base title={`${d.title} ${d.titleEm}`} description={d.sub}>
+  <section class="stack top">
+    <a class="back" href="/work/">
+      ← All work
+    </a>
+    <p class="eyebrow">{d.label}</p>
+    <h1 class="display">
+      {d.title} <em>{d.titleEm}</em>
+    </h1>
+    <p class="lede big">{d.sub}</p>
+  </section>
+
+  <dl class="meta">
+    {d.meta.map((m) => (
+      <div>
+        <dt class="mono">{m.k}</dt>
+        <dd>{m.v}</dd>
+      </div>
+    ))}
+  </dl>
+
+  <section class="diagram stack" aria-label="Architecture diagram">
+    {d.diagram.map((row) => (
+      <div class="row stack">
+        <span class="mono rl">{row.label}</span>
+        <ol class="nodes">
+          {row.nodes.map((n) => (
+            <li class:list={['node', n.tone]}>
+              <b>{n.t}</b>
+              <span class="mono">{n.s}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    ))}
+    <p class="mono cap">{d.caption}</p>
+  </section>
+
+  <section class="split">
+    <h2 class="h2">The problem</h2>
+    <div class="prose">
+      <Content />
+    </div>
+  </section>
+
+  <section class="stack gap20">
+    <h2 class="h2">What I did</h2>
+    <ol class="steps">
+      {d.steps.map((s, i) => (
+        <li class="card step">
+          <span class="serif n">{String(i + 1).padStart(2, '0')}</span>
+          <div class="stack">
+            <h3>{s.t}</h3>
+            <p class="muted">{s.d}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="stack gap20">
+    <h2 class="h2">What came of it</h2>
+    <div class="results">
+      {d.results.map((r, i) => (
+        <div class:list={['res', resultTone[i]]}>
+          <p class="serif v">{r.v}</p>
+          <p class="l">{r.l}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <blockquote class="learned">
+    <span class="mono">What I learned</span>
+    <p class="serif">“{d.learned}”</p>
+  </blockquote>
+
+  <a class="next lift" href={`/work/${next.id}/`}>
+    <span class="stack">
+      <span class="mono">Next case study</span>
+      <span class="serif">
+        {next.data.title} {next.data.titleEm}
+      </span>
+    </span>
+    <span class="arrow" aria-hidden="true">
+      →
+    </span>
+  </a>
+</Base>
+
+<style>
+  .top {
+    gap: 18px;
+    max-width: 900px;
+  }
+  .back {
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .big {
+    font-size: 19px;
+    max-width: 820px;
+  }
+  .meta {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 24px 0;
+  }
+  dt {
+    font-size: 12px;
+    color: var(--accent-text);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  dd {
+    margin: 4px 0 0;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+
+  .diagram {
+    background: var(--dark);
+    border-radius: 28px;
+    padding: 36px;
+    gap: 28px;
+  }
+  .row {
+    gap: 12px;
+  }
+  .rl {
+    font-size: 12px;
+    color: var(--on-dark-muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .nodes {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .node {
+    border-radius: 16px;
+    padding: 14px 16px;
+    min-width: 120px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .node + .node::before {
+    content: '→';
+    font-family: var(--mono);
+    color: var(--pop);
+    font-size: 20px;
+    position: absolute;
+    transform: translateX(-28px);
+  }
+  .node + .node {
+    margin-left: 22px;
+    position: relative;
+  }
+  .node b {
+    font-size: 15px;
+  }
+  .node span {
+    font-size: 11px;
+    opacity: 0.85;
+  }
+  .surface {
+    background: var(--surface);
+    color: var(--ink);
+  }
+  .soft {
+    background: var(--soft);
+    color: var(--ink);
+  }
+  .dark {
+    background: #1d3a41;
+    color: var(--on-dark);
+    border: 1px solid #2f5059;
+  }
+  .accent {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  .pop {
+    background: var(--pop);
+    color: var(--on-pop);
+  }
+  .cap {
+    font-size: 12px;
+    color: var(--on-dark-muted);
+  }
+
+  .split {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px 56px;
+  }
+  .split h2 {
+    flex: 1 1 260px;
+  }
+  .prose {
+    flex: 2 1 540px;
+    min-width: 0;
+    font-size: 18px;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+  .prose :global(p + p) {
+    margin-top: 16px;
+  }
+
+  .gap20 {
+    gap: 20px;
+  }
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+    gap: 16px;
+  }
+  .step {
+    padding: 24px;
+    display: flex;
+    gap: 18px;
+    border-radius: 22px;
+  }
+  .n {
+    font-size: 34px;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .step h3 {
+    font-family: var(--sans);
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .results {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+  }
+  .res {
+    border-radius: 22px;
+    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+  .res.pop {
+    background: var(--pop);
+    color: var(--on-pop);
+    border: 0;
+  }
+  .res.soft {
+    background: var(--soft);
+    border: 0;
+  }
+  .v {
+    font-size: 44px;
+    line-height: 1.1;
+  }
+  .l {
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+  .res.pop .l {
+    color: var(--on-pop);
+  }
+
+  .learned {
+    margin: 0;
+    background: var(--soft);
+    border-radius: 28px;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .learned .mono {
+    font-size: 12px;
+    color: var(--accent-text);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .learned p {
+    font-size: clamp(22px, 2.6vw, 30px);
+    line-height: 1.35;
+    font-style: italic;
+  }
+
+  .next {
+    text-decoration: none;
+    color: var(--on-dark);
+    background: var(--dark);
+    border-radius: 28px;
+    padding: 32px 36px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .next:hover {
+    color: var(--on-dark);
+  }
+  .next .mono {
+    font-size: 12px;
+    color: var(--pop);
+    text-transform: uppercase;
+  }
+  .next .serif {
+    font-size: 26px;
+  }
+  .arrow {
+    font-size: 28px;
+    color: var(--pop);
+  }
+</style>

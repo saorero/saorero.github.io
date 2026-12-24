@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://saorero.github.io/sitemap-index.xml

@@ -1,0 +1,30 @@
+---
+// Generated from the approved design canvas. Colours come from the palette tokens.
+---
+<svg viewBox="0 0 480 300" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Animated illustration: a coding tutor points at a board of colourful code blocks while students raise their hands" class="scene-class anim art-svg"><rect width="480" height="300" class="f-soft"></rect><rect x="150" y="34" width="280" height="150" rx="12" class="f-dark"></rect><g class="snap c-d0"><rect x="172" y="52" width="120" height="24" rx="7" fill="#7BC47F"></rect><text x="182" y="68" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" class="f-dark">when clicked</text></g><g class="snap c-d1"><rect x="172" y="82" width="126" height="24" rx="7" class="f-accent"></rect><text x="182" y="98" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#FFFFFF">move 10 steps</text></g><g class="snap c-d2"><rect x="172" y="112" width="132" height="24" rx="7" class="f-pop"></rect><text x="182" y="128" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" class="f-dark">turn 15°</text></g><g class="snap c-d3"><rect x="172" y="142" width="138" height="24" rx="7" fill="#F2C14E"></rect><text x="182" y="158" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" class="f-dark">repeat 10</text></g><g class="sprite"><path d="M370 92 l8 16 18 3 -13 12 3 18 -16 -9 -16 9 3 -18 -13 -12 18 -3 z" class="f-pop"></path></g><path d="M60 201 C60 159 132 159 132 201 Z" class="f-accent"></path><circle cx="96" cy="120" r="27" fill="#140C08"></circle><circle cx="96" cy="89" r="13" fill="#140C08"></circle><circle cx="96" cy="124" r="21" fill="#55341F"></circle><path d="M120 178 L160 140" stroke-width="12" stroke-linecap="round" class="point s-accent"></path><path d="M121 300 C121 265 179 265 179 300 Z" fill="#3E7A1E"></path><circle cx="150" cy="236" r="21" fill="#2A1C14"></circle><path d="M201 300 C201 265 259 265 259 300 Z" fill="#F2C14E"></path><circle cx="230" cy="236" r="21" fill="#1A1416"></circle><path d="M248 262 L260 214" stroke="#F2C14E" stroke-width="10" stroke-linecap="round" class="hand c-d4"></path><circle cx="261" cy="210" r="7" fill="#55341F" class="hand c-d4"></circle><path d="M281 300 C281 265 339 265 339 300 Z" class="f-dark"></path><circle cx="310" cy="236" r="21" fill="#3B2416"></circle><path d="M361 300 C361 265 419 265 419 300 Z" class="f-accent"></path><circle cx="390" cy="236" r="21" fill="#1A1416"></circle><path d="M408 262 L420 214" stroke-width="10" stroke-linecap="round" class="hand s-accent c-d5"></path><circle cx="421" cy="210" r="7" fill="#55341F" class="hand c-d5"></circle></svg>
+
+<style is:global>
+.scene-class .snap{animation:csnap 4.8s ease-out infinite}
+@keyframes csnap{0%{opacity:0;transform:translateX(-24px)}12%,85%{opacity:1;transform:none}100%{opacity:0}}
+.scene-class .sprite{animation:csprite 4.8s ease-in-out infinite}
+@keyframes csprite{0%,40%{transform:none}70%{transform:translate(-30px,40px) rotate(90deg)}100%{transform:none}}
+.scene-class .hand{animation:chand 3s ease-in-out infinite}
+@keyframes chand{0%,60%,100%{opacity:1}75%{opacity:.2}}
+.scene-class .bar{transform-box:fill-box;transform-origin:bottom;animation:cbar 2.6s ease-in-out infinite alternate}
+@keyframes cbar{from{transform:scaleY(.4)}}
+.scene-class .glow{animation:cglow 2.4s ease-in-out infinite}
+@keyframes cglow{50%{opacity:.35}}
+.scene-class .bob{animation:cbob 3s ease-in-out infinite}
+@keyframes cbob{50%{transform:translateY(-6px)}}
+.scene-class .c-d0{animation-delay:0.0s}
+.scene-class .c-d1{animation-delay:0.6s}
+.scene-class .c-d2{animation-delay:1.2s}
+.scene-class .c-d3{animation-delay:1.8s}
+.scene-class .c-d4{animation-delay:0.7s}
+.scene-class .c-d5{animation-delay:2.1s}
+@media (prefers-reduced-motion: reduce) {
+  .scene-class, .scene-class * { animation: none !important; }
+  .scene-class .st2 { opacity: 0; }
+  .scene-class .st1 { opacity: 1; }
+}
+</style>

@@ -1,0 +1,163 @@
+---
+/** Small illustrative strip for each case study, used on Home and on the Work list. */
+interface Props {
+  slug: string;
+  size?: 'sm' | 'lg';
+}
+const { slug, size = 'sm' } = Astro.props;
+---
+
+<div class:list={['cv', `cv-${slug}`, size]} aria-hidden="true">
+  {slug === 'cloud-migration' && (
+    <>
+      <div class="row">
+        <span class="chip soft">Server room</span>
+        <span class="arrow">→</span>
+        <span class="chip accent">EKS</span>
+        <span class="arrow">→</span>
+        <span class="chip pop">Private PostgreSQL</span>
+      </div>
+      <span class="note mono">✓ row counts match · ✓ 1-hour midnight cutover</span>
+    </>
+  )}
+  {slug === 'secure-delivery' && (
+    <>
+      <div class="row mono">
+        <span class="tag">commit</span>
+        <span class="tag">build</span>
+        <span class="tag">semgrep + trivy</span>
+        <span class="tag">argocd</span>
+        <span class="tag">canary</span>
+        <span class="tag pop">prod ✓</span>
+      </div>
+      <span class="note mono">4 clusters · 3+ deploys a week</span>
+    </>
+  )}
+  {slug === 'wenani' && (
+    <>
+      <span class="sms">Dear customer, your account is blocked. Click here to verify…</span>
+      <span class="verdict mono">SCAM · 91%</span>
+    </>
+  )}
+  {slug === 'smart-farming' && (
+    <>
+      <div class="row mono">
+        <span class="chip surface">weather history</span>
+        <span class="arrow">→</span>
+        <span class="chip dark">LSTM</span>
+        <span class="arrow">→</span>
+        <span class="chip dark">Random Forest</span>
+        <span class="arrow">→</span>
+        <span class="chip surface strong">plant maize ✓</span>
+      </div>
+      <span class="note mono">78% accuracy · 19 crops</span>
+    </>
+  )}
+</div>
+
+<style>
+  .cv {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+    padding: 28px;
+    height: 100%;
+  }
+  .lg {
+    padding: 40px;
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .arrow {
+    font-family: var(--mono);
+    font-size: 18px;
+  }
+  .chip {
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .note {
+    font-size: 12px;
+  }
+  .lg .note {
+    font-size: 13px;
+  }
+  .cv-cloud-migration {
+    background: var(--dark);
+    color: var(--on-dark-muted);
+  }
+  .cv-cloud-migration .arrow {
+    color: var(--pop);
+  }
+  .soft {
+    background: var(--soft);
+    color: var(--ink);
+  }
+  .accent {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  .pop {
+    background: var(--pop);
+    color: var(--on-pop);
+  }
+  .surface {
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .strong {
+    font-weight: 700;
+  }
+  .dark {
+    background: var(--dark);
+    color: var(--on-dark);
+    font-weight: 500;
+  }
+  .cv-secure-delivery {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  .tag {
+    background: rgba(255, 255, 255, 0.16);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+  .tag.pop {
+    background: var(--pop);
+    color: var(--on-pop);
+    font-weight: 700;
+  }
+  .cv-wenani {
+    background: var(--soft);
+  }
+  .sms {
+    align-self: flex-start;
+    max-width: 85%;
+    background: var(--surface);
+    border-radius: 16px 16px 16px 4px;
+    padding: 12px 16px;
+    font-size: 14px;
+  }
+  .verdict {
+    align-self: flex-end;
+    background: var(--dark);
+    color: #ffb1a8;
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .cv-smart-farming {
+    background: var(--pop);
+    color: var(--on-pop);
+  }
+</style>

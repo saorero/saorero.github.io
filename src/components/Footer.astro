@@ -1,0 +1,35 @@
+---
+import { site } from '../data/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="wrap foot">
+  <span>
+    © {year} {site.fullName} · {site.location}
+  </span>
+  <span class="links">
+    <a href={site.github}>GitHub</a>
+    <a href={site.linkedin}>LinkedIn</a>
+    <a href={`mailto:${site.email}`}>Email</a>
+  </span>
+  <span class="mono small">built with Astro · shipped through a secure CI/CD pipeline</span>
+</footer>
+
+<style>
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    justify-content: space-between;
+    padding-bottom: 40px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .links {
+    display: flex;
+    gap: 16px;
+  }
+  .small {
+    font-size: 12px;
+  }
+</style>

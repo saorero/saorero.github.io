@@ -1,0 +1,223 @@
+---
+/** Drawn stand-ins for project screenshots. Swap for real images in /public when you have them. */
+interface Props {
+  kind: 'farm' | 'pamoja' | 'iot' | 'db';
+}
+const { kind } = Astro.props;
+const labels = {
+  farm: 'Illustration: a seedling beside a seasonal forecast chart',
+  pamoja: 'Illustration: a heart inside a shield with the message you are not alone',
+  iot: 'Illustration: a motion sensor radar with an event log',
+  db: 'Illustration: a results table with roles, an audit log and a padlock',
+};
+---
+
+<div class:list={['pa', `pa-${kind}`]} role="img" aria-label={labels[kind]}>
+  {kind === 'farm' && (
+    <>
+      <svg
+        width="90"
+        height="110"
+        viewBox="0 0 90 110"
+        fill="none"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        class="s-dark"
+        aria-hidden="true"
+      >
+        <path d="M45 108V50" />
+        <path d="M45 70C45 50 30 40 12 40c0 20 14 30 33 30z" class="f-pop" />
+        <path d="M45 58c0-22 14-36 34-36 0 22-14 36-34 36z" class="f-pop" />
+        <path d="M20 108h50" />
+      </svg>
+      <div class="bars">
+        <i class="b1"></i>
+        <i class="b2"></i>
+        <i class="b3 hi"></i>
+        <i class="b4"></i>
+        <i class="b5"></i>
+      </div>
+    </>
+  )}
+  {kind === 'pamoja' && (
+    <>
+      <svg
+        width="84"
+        height="96"
+        viewBox="0 0 24 27"
+        fill="none"
+        stroke-width="1.4"
+        stroke-linejoin="round"
+        class="s-accent"
+        aria-hidden="true"
+      >
+        <path
+          d="M12 1l10 3.5v8c0 6-4.3 11-10 13C6.3 23.5 2 18.5 2 12.5v-8L12 1z"
+          class="f-surface"
+        />
+        <path
+          d="M12 18s-5-3-5-6.5A2.8 2.8 0 0112 10a2.8 2.8 0 015 1.5C17 15 12 18 12 18z"
+          class="f-accent"
+        />
+      </svg>
+      <div class="bubble">
+        <b>You are not alone.</b>
+        <span>3 verified helpers nearby</span>
+      </div>
+    </>
+  )}
+  {kind === 'iot' && (
+    <>
+      <svg
+        width="110"
+        height="110"
+        viewBox="0 0 110 110"
+        fill="none"
+        stroke-width="1.5"
+        class="s-pop"
+        aria-hidden="true"
+      >
+        <circle cx="55" cy="55" r="50" opacity="0.3" />
+        <circle cx="55" cy="55" r="34" opacity="0.5" />
+        <circle cx="55" cy="55" r="18" />
+        <path d="M55 55L95 30" />
+        <circle cx="80" cy="40" r="5" fill="#e5484d" stroke="none" />
+      </svg>
+      <div class="log mono">
+        22:41:07 motion
+        <br />
+        22:41:07 <span class="err">SIREN ON</span>
+        <br />
+        22:41:09 logged ✓
+      </div>
+    </>
+  )}
+  {kind === 'db' && (
+    <>
+      <div class="tbl mono">
+        <div>
+          <span>student</span>
+          <span>read own</span>
+        </div>
+        <div>
+          <span>lecturer</span>
+          <span>write course</span>
+        </div>
+        <div>
+          <span>audit_log</span>
+          <span class="acc">+1 change</span>
+        </div>
+      </div>
+      <svg
+        width="56"
+        height="64"
+        viewBox="0 0 24 28"
+        fill="none"
+        stroke-width="1.8"
+        class="s-dark"
+        aria-hidden="true"
+      >
+        <rect x="3" y="12" width="18" height="14" rx="3" class="f-pop" />
+        <path d="M7 12V8a5 5 0 0110 0v4" />
+      </svg>
+    </>
+  )}
+</div>
+
+<style>
+  .pa {
+    height: 200px;
+    border-radius: 20px;
+    overflow: hidden;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .pa-farm {
+    background: var(--soft);
+    align-items: flex-end;
+  }
+  .bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    height: 110px;
+  }
+  .bars i {
+    width: 18px;
+    background: var(--dark);
+    border-radius: 6px;
+    display: block;
+  }
+  .bars .hi {
+    background: var(--accent);
+  }
+  .b1 {
+    height: 40%;
+  }
+  .b2 {
+    height: 65%;
+  }
+  .b3 {
+    height: 85%;
+  }
+  .b4 {
+    height: 55%;
+  }
+  .b5 {
+    height: 30%;
+  }
+  .pa-pamoja {
+    background: var(--pop);
+    justify-content: center;
+  }
+  .bubble {
+    background: var(--surface);
+    border-radius: 16px;
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+    font-size: 14px;
+  }
+  .bubble b {
+    color: var(--accent-text);
+  }
+  .bubble span {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .pa-iot {
+    background: var(--dark);
+  }
+  .log {
+    font-size: 12px;
+    line-height: 1.9;
+    color: var(--on-dark);
+  }
+  .err {
+    color: #ff8a80;
+  }
+  .pa-db {
+    background: var(--soft);
+  }
+  .tbl {
+    flex: 1;
+    background: var(--surface);
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 11px;
+    line-height: 2;
+  }
+  .tbl div {
+    display: flex;
+    justify-content: space-between;
+  }
+  .tbl div + div {
+    border-top: 1px solid var(--line);
+  }
+  .acc {
+    color: var(--accent-text);
+  }
+</style>
