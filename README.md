@@ -1,6 +1,7 @@
 # shidmer.portfolio
 
-Personal portfolio of **Shidmer Akeyo Orero**, platform engineer in Nairobi.
+An overview of Akeyo as a developer and community changer: personal portfolio of
+**Shidmer Akeyo Orero**, platform engineer in Nairobi.
 Live at **https://saorero.github.io**.
 
 Built with Astro + TypeScript, shipped like production software: every change goes through a pull request, a security-scanning pipeline, and an automated deploy.
