@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import Terminal from '../components/Terminal.astro';
+---
+
+<Base
+  title="Engineer view"
+  description="Talk to Shidmer Akeyo's portfolio through an interactive terminal."
+  dark
+>
+  <section class="top">
+    <h1 class="mono t">
+      Talk to my portfolio<span>_</span>
+    </h1>
+    <p class="mono hint">
+      Type a command, or tap one below. Try <b>sudo hire-shidmer</b>.
+    </p>
+  </section>
+  <div class="stack gap">
+    <Terminal />
+  </div>
+</Base>
+
+<style>
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+  .t {
+    font-size: 28px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .t span {
+    color: var(--pop);
+  }
+  .hint {
+    font-size: 13px;
+    color: var(--on-dark-muted);
+  }
+  .hint b {
+    color: #8fd3db;
+    font-weight: 500;
+  }
+  .gap {
+    gap: 20px;
+  }
+</style>

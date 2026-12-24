@@ -1,0 +1,158 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import CaseVisual from '../../components/CaseVisual.astro';
+
+const cases = (await getCollection('caseStudies')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Base
+  title="Work"
+  description="Case studies: cloud migration, secure delivery pipelines, a privacy-aware scam detector and a machine-learning crop recommender."
+>
+  <section class="stack intro">
+    <p class="eyebrow">Work · case studies</p>
+    <h1 class="display">
+      Four problems, <em>told properly.</em>
+    </h1>
+    <p class="lede">
+      Not a list of duties: the problem, what I did, and what came of it. Each takes about three
+      minutes to read.
+    </p>
+  </section>
+
+  {cases.map((c, i) => (
+    <a class:list={['card', 'lift', 'case', { flip: i % 2 === 1 }]} href={`/work/${c.id}/`}>
+      <div class="text stack">
+        <span class="eyebrow small">{c.data.label}</span>
+        <h2 class="serif t">
+          {c.data.title} <em>{c.data.titleEm}</em>
+        </h2>
+        <p class="muted">{c.data.summary}</p>
+        <span class="mono tags">{c.data.tags}</span>
+        <span class="go">Read the case study →</span>
+      </div>
+      <div class="vis">
+        <CaseVisual slug={c.id} size="lg" />
+      </div>
+    </a>
+  ))}
+
+  <section class="bottom">
+    <div class="card where stack">
+      <h2 class="serif w">Where I've worked</h2>
+      <div class="job">
+        <b>Platform Engineer &amp; Backend Developer</b>
+        <span class="muted">Savannah Informatics · 2025 – now</span>
+      </div>
+      <div class="job">
+        <b>Junior Software Developer (intern)</b>
+        <span class="muted">eProd Solutions · 2024</span>
+      </div>
+      <a href="/cv/Shidmer-Akeyo-CV.pdf" download>
+        Full history in my CV →
+      </a>
+    </div>
+    <a class="lift play stack" href="/playground/">
+      <span class="eyebrow on">More</span>
+      <span class="serif p">Smaller builds and experiments live in the Playground.</span>
+      <span class="go on">Visit the Playground →</span>
+    </a>
+  </section>
+</Base>
+
+<style>
+  .intro {
+    gap: 14px;
+  }
+  .case {
+    display: flex;
+    flex-wrap: wrap;
+    overflow: hidden;
+    text-decoration: none;
+    color: var(--ink);
+    border-radius: 32px;
+  }
+  .case:hover {
+    color: var(--ink);
+  }
+  .case.flip {
+    flex-direction: row-reverse;
+  }
+  .text {
+    flex: 1 1 440px;
+    min-width: 0;
+    padding: 40px;
+    gap: 14px;
+  }
+  .vis {
+    flex: 1 1 400px;
+    min-width: 0;
+  }
+  .small {
+    font-size: 12px;
+  }
+  .t {
+    font-size: clamp(28px, 3vw, 36px);
+    line-height: 1.1;
+  }
+  .tags {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .go {
+    font-weight: 700;
+    color: var(--accent-text);
+    margin-top: 8px;
+  }
+  .bottom {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+  .where {
+    flex: 2 1 520px;
+    min-width: 0;
+    padding: 32px;
+    gap: 16px;
+    border-radius: 28px;
+  }
+  .w {
+    font-size: 26px;
+    font-weight: 600;
+  }
+  .job {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    justify-content: space-between;
+    border-top: 1px solid var(--line);
+    padding-top: 14px;
+  }
+  .play {
+    flex: 1 1 280px;
+    min-width: 0;
+    text-decoration: none;
+    background: var(--dark);
+    color: var(--on-dark);
+    border-radius: 28px;
+    padding: 32px;
+    gap: 12px;
+    justify-content: space-between;
+  }
+  .play:hover {
+    color: var(--on-dark);
+  }
+  .on {
+    color: var(--pop);
+  }
+  .p {
+    font-size: 26px;
+    line-height: 1.2;
+  }
+  @media (max-width: 860px) {
+    .case.flip {
+      flex-direction: row;
+    }
+  }
+</style>

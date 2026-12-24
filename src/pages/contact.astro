@@ -1,0 +1,302 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+
+// Public by design: a Web3Forms access key only lets visitors send mail to the owner's inbox.
+const formKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
+const topics = [
+  'a job opportunity',
+  'a project together',
+  'a speaking invite',
+  'mentorship',
+  'something else',
+];
+---
+
+<Base
+  title="Contact"
+  description="Get in touch with Shidmer Akeyo about roles, projects, speaking or mentorship."
+>
+  <div class="layout">
+    <section class="stack main">
+      <p class="eyebrow">Contact</p>
+      <h1 class="display">
+        Let's build something <em>people can trust.</em>
+      </h1>
+      <p class="muted">Fill in the blanks and I'll get back to you.</p>
+
+      <form
+        id="contact"
+        class="card form"
+        data-key={formKey}
+        data-email={site.email}
+        action="https://api.web3forms.com/submit"
+        method="POST"
+      >
+        <input type="hidden" name="subject" value="New message from your portfolio" />
+        <input
+          type="checkbox"
+          name="botcheck"
+          class="sr-only"
+          tabindex="-1"
+          autocomplete="off"
+          aria-hidden="true"
+        />
+        <p class="madlib serif">
+          Hi Shidmer, I'm
+          <label>
+            <span class="sr-only">Your name</span>
+            <input
+              name="name"
+              required
+              maxlength="80"
+              placeholder="your name"
+              autocomplete="name"
+            />
+          </label>
+          from
+          <label>
+            <span class="sr-only">Your organisation</span>
+            <input
+              name="organisation"
+              maxlength="100"
+              placeholder="company or school"
+              autocomplete="organization"
+            />
+          </label>
+          . I'd love to talk about
+          <label>
+            <span class="sr-only">Topic</span>
+            <select name="topic">
+              {topics.map((t) => (
+                <option>{t}</option>
+              ))}
+            </select>
+          </label>
+          . You can reach me at
+          <label>
+            <span class="sr-only">Your email</span>
+            <input
+              name="email"
+              type="email"
+              required
+              maxlength="120"
+              placeholder="you@email.com"
+              autocomplete="email"
+            />
+          </label>
+          .
+        </p>
+        <div class="foot">
+          <span class="mono muted small" id="status" role="status" aria-live="polite">
+            usually replies within 2 days
+          </span>
+          <button class="btn btn-dark" type="submit">
+            Send message →
+          </button>
+        </div>
+      </form>
+
+      <div class="thanks" id="thanks" hidden>
+        <span class="mono">✓ message sent</span>
+        <p class="serif" id="thanks-text">
+          Thank you! I'll be in touch soon.
+        </p>
+        <button class="btn btn-ghost again" type="button" id="again">
+          Write another
+        </button>
+      </div>
+    </section>
+
+    <aside class="stack side">
+      <span class="lbl">Or find me here</span>
+      <a class="link" href={`mailto:${site.email}`}>
+        <span class="mono">email</span>
+        <b>{site.email}</b>
+      </a>
+      <a class="link" href={site.linkedin}>
+        <span class="mono">linkedin</span>
+        <b>in/akeyoorero</b>
+      </a>
+      <a class="link" href={site.github}>
+        <span class="mono">github</span>
+        <b>github.com/saorero</b>
+      </a>
+      <a class="link cvl" href={site.cv} download>
+        <b>Download my CV</b>
+        <span aria-hidden="true">↓</span>
+      </a>
+      <span class="mono muted small">based in {site.location}</span>
+    </aside>
+  </div>
+</Base>
+
+<script>
+  const form = document.getElementById('contact') as HTMLFormElement | null;
+  const thanks = document.getElementById('thanks')!;
+  const status = document.getElementById('status')!;
+  if (form) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      if (data.get('botcheck')) return;
+      const name = String(data.get('name') || '').trim();
+      const topic = String(data.get('topic') || '');
+      const org = String(data.get('organisation') || '').trim();
+      const email = String(data.get('email') || '').trim();
+      const message = `Hi Shidmer, I'm ${name}${org ? ` from ${org}` : ''}. I'd love to talk about ${topic}. You can reach me at ${email}.`;
+      const key = form.dataset.key;
+      if (!key) {
+        // No form service configured: hand the message to the visitor's email app instead.
+        window.location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent('Hello from your portfolio')}&body=${encodeURIComponent(message)}`;
+        return;
+      }
+      status.textContent = 'sending…';
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            access_key: key,
+            subject: 'New message from your portfolio',
+            name,
+            email,
+            organisation: org,
+            topic,
+            message,
+          }),
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        document.getElementById('thanks-text')!.textContent =
+          `Thank you, ${name || 'friend'}! I'll be in touch about ${topic} soon.`;
+        form.hidden = true;
+        thanks.hidden = false;
+      } catch {
+        status.textContent = `couldn't send just now. Email me at ${form.dataset.email}.`;
+      }
+    });
+    document.getElementById('again')!.addEventListener('click', () => {
+      form.reset();
+      status.textContent = 'usually replies within 2 days';
+      thanks.hidden = true;
+      form.hidden = false;
+    });
+  }
+</script>
+
+<style>
+  .layout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    align-items: flex-start;
+  }
+  .main {
+    flex: 1.6 1 560px;
+    min-width: 0;
+    gap: 22px;
+  }
+  .form {
+    padding: 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    border-radius: 28px;
+  }
+  .madlib {
+    font-size: clamp(20px, 2.4vw, 28px);
+    line-height: 2.1;
+  }
+  .madlib input,
+  .madlib select {
+    font: italic 400 1em var(--serif);
+    color: var(--accent-text);
+    background: var(--bg);
+    border: 0;
+    border-bottom: 2px solid var(--accent);
+    border-radius: 8px 8px 0 0;
+    padding: 2px 10px;
+    width: 12ch;
+    max-width: 100%;
+  }
+  .madlib input[type='email'] {
+    width: 15ch;
+  }
+  .madlib select {
+    background: var(--pop);
+    color: var(--on-pop);
+    border: 0;
+    border-radius: 10px;
+    width: auto;
+    cursor: pointer;
+  }
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .small {
+    font-size: 12px;
+  }
+  .thanks {
+    background: var(--dark);
+    color: var(--on-dark);
+    border-radius: 28px;
+    padding: 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .thanks[hidden] {
+    display: none;
+  }
+  .thanks .mono {
+    color: var(--pop);
+    font-size: 13px;
+  }
+  .thanks p {
+    font-size: 30px;
+    line-height: 1.3;
+  }
+  .again {
+    align-self: flex-start;
+    border-color: var(--pop);
+    color: var(--pop);
+  }
+  .side {
+    flex: 1 1 280px;
+    min-width: 0;
+    gap: 12px;
+    padding-top: 8px;
+  }
+  .lbl {
+    font-weight: 700;
+  }
+  .link {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 16px 20px;
+    border-radius: 18px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .link .mono {
+    font-size: 12px;
+    color: var(--accent-text);
+  }
+  .cvl {
+    flex-direction: row;
+    justify-content: space-between;
+    background: var(--pop);
+    color: var(--on-pop);
+    border: 0;
+  }
+  form[hidden] {
+    display: none;
+  }
+</style>

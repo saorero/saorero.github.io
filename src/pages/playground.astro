@@ -1,0 +1,311 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectArt from '../components/ProjectArt.astro';
+import { site } from '../data/site';
+
+const projects = [
+  {
+    id: 'farm',
+    hash: 'f4rm3d1',
+    title: 'feat: smart farming advisory platform',
+    tags: ['ml', 'impact'],
+    label: 'ML · agritech · final-year thesis',
+    year: '2025',
+    desc: "A platform where smallholder farmers get crop advice and share what works. Under the hood, an LSTM forecasts the coming season's weather and a Random Forest combines that forecast with soil data to recommend the best crops for each farm.",
+    stack: '78% accuracy · 19 crops · Random Forest · LSTM (TensorFlow) · Django',
+    href: '/work/smart-farming/',
+    cta: 'Read the full case study →',
+    art: 'farm' as const,
+  },
+  {
+    id: 'pamoja',
+    hash: 'p4m0j4a',
+    title: 'feat: pamoja, safe reporting for GBV survivors',
+    tags: ['impact', 'security'],
+    label: 'social impact · security · UN Millennium Fellowship',
+    year: '2022',
+    desc: "A safe way for survivors of gender-based violence to speak out and connect with verified help providers, designed around the user's safety first.",
+    stack: 'Safety-first design · verified providers',
+    href: site.github,
+    cta: 'View on GitHub →',
+    art: 'pamoja' as const,
+  },
+  {
+    id: 'iot',
+    hash: '10t5en5',
+    title: 'feat: IoT intruder detection system',
+    tags: ['security'],
+    label: 'IoT security · coursework',
+    year: 'UoN',
+    desc: 'A simulated home alarm: a PIR motion sensor spots movement, the microcontroller logs the time and sounds a siren, showing how hardware and software meet in physical security.',
+    stack: 'Tinkercad · PIR sensors · microcontroller logic',
+    href: site.github,
+    cta: 'View on GitHub →',
+    art: 'iot' as const,
+  },
+  {
+    id: 'db',
+    hash: 'db5ec01',
+    title: 'feat: secure student results database',
+    tags: ['security'],
+    label: 'database security · coursework',
+    year: 'UoN',
+    desc: 'A results system where each person sees only what they should: role-based access, least-privilege grants and triggers that keep a clear audit log of every change.',
+    stack: 'SQL · RBAC · least privilege · triggers · audit logs',
+    href: site.github,
+    cta: 'View on GitHub →',
+    art: 'db' as const,
+  },
+];
+const branches = ['all', 'security', 'ml', 'impact'];
+---
+
+<Base
+  title="Playground"
+  description="Side quests, coursework and experiments by Shidmer Akeyo, shown as a git log."
+>
+  <section class="top">
+    <div class="stack h">
+      <p class="eyebrow">Playground</p>
+      <h1 class="display">
+        Side quests, coursework <em>&amp; experiments.</em>
+      </h1>
+      <p class="mono muted cmd">$ git log --graph --oneline playground</p>
+    </div>
+    <div class="branches" role="group" aria-label="Filter by branch">
+      <span class="mono">branch:</span>
+      {branches.map((b, i) => (
+        <button
+          type="button"
+          class="mono"
+          data-branch={b}
+          aria-pressed={i === 0 ? 'true' : 'false'}
+        >
+          {b}
+        </button>
+      ))}
+    </div>
+  </section>
+
+  <section class="log" aria-label="Projects">
+    {projects.map((p, i) => (
+      <details class="commit" name="playground" open={i === 0} data-tags={p.tags.join(' ')}>
+        <summary>
+          <span class="dot" aria-hidden="true"></span>
+          <span class="mono hash">{p.hash}</span>
+          <span class="serif title">{p.title}</span>
+          <span class="mono label">{p.label}</span>
+          <span class="mono year">{p.year}</span>
+          <span class="mono sign" aria-hidden="true"></span>
+        </summary>
+        <div class="detail">
+          <div class="stack info">
+            <p>{p.desc}</p>
+            <span class="mono st">{p.stack}</span>
+            <a href={p.href}>{p.cta}</a>
+          </div>
+          <div class="pic">
+            <ProjectArt kind={p.art} />
+          </div>
+        </div>
+      </details>
+    ))}
+    <div class="origin">
+      <span class="dot full" aria-hidden="true"></span>
+      <span class="mono hash">0r1g1n0</span>
+      <span class="mono muted">
+        init: a curious girl, a TV show and one coloured pen · <a href="/about/">read the story</a>
+      </span>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-branch]');
+  const commits = document.querySelectorAll<HTMLDetailsElement>('.commit');
+  buttons.forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const b = btn.dataset.branch!;
+      buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === btn)));
+      commits.forEach(
+        (c) => (c.hidden = b !== 'all' && !(c.dataset.tags || '').split(' ').includes(b)),
+      );
+    }),
+  );
+</script>
+
+<style>
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+  .h {
+    flex: 1 1 520px;
+    min-width: 0;
+    gap: 12px;
+  }
+  .cmd {
+    font-size: 14px;
+  }
+  .branches {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 4px 4px 4px 14px;
+  }
+  .branches span {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .branches button {
+    min-height: 40px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 13px;
+    background: transparent;
+    color: var(--ink);
+  }
+  .branches button[aria-pressed='true'] {
+    background: var(--dark);
+    color: var(--on-dark);
+  }
+
+  .log {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  .log::before {
+    content: '';
+    position: absolute;
+    left: 21px;
+    top: 30px;
+    bottom: 24px;
+    border-left: 2px dashed var(--line);
+  }
+  .commit {
+    position: relative;
+    border-bottom: 1px solid var(--line);
+  }
+  summary {
+    list-style: none;
+    cursor: pointer;
+    min-height: 80px;
+    padding: 18px 0 18px 60px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 20px;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  .dot {
+    position: absolute;
+    left: 12px;
+    top: 30px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 3px solid var(--accent);
+    background: var(--bg);
+  }
+  .commit[open] .dot {
+    background: var(--accent);
+  }
+  .dot.full {
+    background: var(--dark);
+    border-color: var(--dark);
+    top: 24px;
+  }
+  .hash {
+    font-size: 13px;
+    color: var(--muted);
+    flex: 0 0 72px;
+  }
+  .title {
+    font-size: clamp(20px, 2.4vw, 26px);
+    flex: 1 1 340px;
+  }
+  .label {
+    font-size: 12px;
+    color: var(--accent-text);
+  }
+  .year {
+    font-size: 12px;
+    color: var(--muted);
+    flex: 0 0 48px;
+    text-align: right;
+  }
+  .sign {
+    font-size: 22px;
+    flex: 0 0 24px;
+    text-align: center;
+  }
+  .sign::after {
+    content: '+';
+  }
+  .commit[open] .sign::after {
+    content: '−';
+  }
+  .detail {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+    padding: 4px 0 32px 152px;
+    animation: enter 0.4s ease-out;
+  }
+  .info {
+    flex: 1 1 380px;
+    min-width: 0;
+    gap: 12px;
+  }
+  .info p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+  .st {
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+  .info a {
+    font-weight: 700;
+  }
+  .pic {
+    flex: 0 1 380px;
+    min-width: 0;
+  }
+  .origin {
+    position: relative;
+    padding: 22px 0 0 60px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: center;
+    font-size: 14px;
+  }
+  @media (max-width: 760px) {
+    .detail {
+      padding-left: 60px;
+    }
+    .year {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .detail {
+      animation: none;
+    }
+  }
+</style>

@@ -1,0 +1,134 @@
+---
+import { nav, site } from '../data/site';
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+const engineer = path.startsWith('/terminal');
+---
+
+<header class="wrap bar">
+  <a href="/" class="logo serif" aria-label={`${site.name}, home`}>
+    shidmer<span>.</span>
+  </a>
+  <nav aria-label="Main">
+    {nav.map((n) => (
+      <a
+        href={n.href}
+        class:list={['nl', { on: isActive(n.href) }]}
+        aria-current={isActive(n.href) ? 'page' : undefined}
+      >
+        {n.label}
+      </a>
+    ))}
+  </nav>
+  <div class="tools">
+    <div class="view" role="group" aria-label="View">
+      {engineer ? <a href="/">Human</a> : <span class="on">Human</span>}
+      {engineer ? (
+        <span class="on mono">Engineer &gt;_</span>
+      ) : (
+        <a href="/terminal/" class="mono">
+          Engineer &gt;_
+        </a>
+      )}
+    </div>
+    <a class="btn btn-accent cv" href={site.cv} download>
+      Download CV
+    </a>
+  </div>
+</header>
+
+<style>
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+  .logo {
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .logo span {
+    color: var(--accent);
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+  }
+  .nl {
+    color: var(--ink);
+    text-decoration: none;
+    padding: 10px 14px;
+    border-radius: 999px;
+    font-weight: 500;
+    font-size: 15px;
+  }
+  .nl:hover {
+    background: var(--soft);
+  }
+  .nl.on {
+    background: var(--dark);
+    color: var(--on-dark);
+  }
+  .tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+  .view {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+  .view > * {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 0 14px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .view .mono {
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .view .on {
+    background: var(--dark);
+    color: var(--on-dark);
+  }
+  .cv {
+    min-height: 44px;
+    font-size: 14px;
+    padding: 0 20px;
+  }
+  @media (max-width: 640px) {
+    nav {
+      order: 3;
+      width: 100%;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin: 0 -4px;
+    }
+    .nl {
+      white-space: nowrap;
+      padding: 10px 12px;
+    }
+    .cv {
+      padding: 0 14px;
+    }
+  }
+</style>
