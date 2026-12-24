@@ -17,16 +17,16 @@ Built with Astro + TypeScript, shipped like production software: every change go
             └─────────────────────────────────────────────┘                           + image → GHCR
 ```
 
-| Layer        | Choice                                                                                       |
-| ------------ | -------------------------------------------------------------------------------------------- |
-| Framework    | Astro 7 (static output, zero JS by default) + TypeScript strict                              |
-| Content      | Case studies are Markdown in `src/content/case-studies/`, validated by a Zod schema          |
-| Styling      | Plain CSS with design tokens (palette "Lavender & Deep Teal") in `src/styles/global.css`     |
-| Fonts        | Fraunces, Manrope, JetBrains Mono, self-hosted via Fontsource (no third-party requests)      |
-| Security     | Strict hashed Content-Security-Policy on every page (Astro `security.csp`), no inline styles |
-| Hosting      | GitHub Pages (free, HTTPS)                                                                   |
-| Container    | Multi-stage Docker → `nginx-unprivileged`, non-root, read-only FS, real security headers     |
-| Contact form | Web3Forms (optional), falls back to `mailto:` when no key is set                             |
+| Layer        | Choice                                                                                         |
+| ------------ | ---------------------------------------------------------------------------------------------- |
+| Framework    | Astro 7 (static output, zero JS by default) + TypeScript strict                                |
+| Content      | Case studies are Markdown in `src/content/case-studies/`, validated by a Zod schema            |
+| Styling      | Plain CSS with design tokens (palette "Lavender & Deep Teal") in `src/styles/global.css`       |
+| Fonts        | Fraunces, Manrope, JetBrains Mono, self-hosted via Fontsource (no third-party requests)        |
+| Security     | Strict hashed Content-Security-Policy on every page (Astro `security.csp`), no inline styles   |
+| Hosting      | GitHub Pages (free, HTTPS)                                                                     |
+| Container    | Multi-stage Docker → official `nginx` (patched), non-root, read-only FS, real security headers |
+| Contact form | Web3Forms (optional), falls back to `mailto:` when no key is set                               |
 
 ### Project layout
 
