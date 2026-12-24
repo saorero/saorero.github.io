@@ -11,12 +11,16 @@ ARG PUBLIC_WEB3FORMS_KEY=
 ENV SITE_URL=$SITE_URL PUBLIC_WEB3FORMS_KEY=$PUBLIC_WEB3FORMS_KEY
 RUN npm run build
 
-# ---- Stage 2: serve it with an unprivileged nginx -------------------------------
-FROM nginxinc/nginx-unprivileged:1.30-alpine3.24@sha256:f5116ed4606f3eb015dd4a8e28cb9b351476dc0ad4bc6e9f93b19cec130cdf03
+# ---- Stage 2: serve it with nginx, as a non-root user ---------------------------
+# Official image (rebuilt promptly for security fixes), plus any newer Alpine patches.
+FROM nginx:1.30.9-alpine3.24@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce
 LABEL org.opencontainers.image.title="shidmer-portfolio" \
       org.opencontainers.image.description="Personal portfolio of Shidmer Akeyo, platform engineer" \
       org.opencontainers.image.source="https://github.com/saorero/saorero.github.io" \
       org.opencontainers.image.licenses="MIT"
+RUN apk upgrade --no-cache \
+ && sed -i -e '/^user /d' -e 's#^pid .*#pid /tmp/nginx.pid;#' /etc/nginx/nginx.conf \
+ && rm -rf /usr/share/nginx/html/*
 COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build --chown=101:101 /app/dist /usr/share/nginx/html
 USER 101
